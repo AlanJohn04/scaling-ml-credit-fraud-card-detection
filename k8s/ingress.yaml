@@ -1,0 +1,24 @@
+apiVersion: networking.k8k.io/v1
+kind: Ingress
+metadata:
+  name: ingress
+  labels:
+spec:
+  rules:
+  - host: fraud
+    http:
+      paths:
+      - pathType: Prefix
+        path: "/"
+        backend:
+          service:
+            name: fronts
+            port: 
+              number: 3000
+      - path: /api
+        pathType: Prefix
+        backend:
+          services:
+            name: backs
+            port: 
+              number: 8000

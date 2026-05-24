@@ -1,0 +1,11 @@
+apiVersion: v1
+
+kind: ConfigMap
+
+metadata:
+  name: backconf
+
+data:
+  DATABASE_URL: "your_neon_url"
+  MODEL_NAME: "xgboost"
+  apiVersion: "v1"

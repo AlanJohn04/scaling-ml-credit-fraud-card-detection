@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: back
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: backend
+  template:
+    metadata:
+      labels:
+        app: backend
+    spec:
+      containers:
+        - name: backend
+          image: non_fraud-backend:latest
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8000
+          
+          envFrom:
+          - configMapRef:
+              name: backend-config
